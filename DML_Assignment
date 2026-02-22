@@ -1,0 +1,27 @@
+Create Database company;
+Use company;
+
+Create Table company (
+    companyid Int Primary Key,
+    companyname Varchar(100) Not Null,
+    no_of_employees Int,
+    annual_turnover Decimal(15,2)
+);
+
+Insert Into company (companyid, companyname, no_of_employees, annual_turnover)
+Values
+(1, 'Medtronic', 250, 15000000.50),
+(2, 'Capgemini', 1200, 95000000.00),
+(3, 'Genpact', 75, 5500000.75),
+(4, 'Acceture', 430, 32000000.00),
+(5, 'TCS', 890, 67000000.25);
+
+Select * from company;
+
+set SQL_SAFE_UPDATES=0;
+
+Update company
+Set annual_turnover = 100000000.00
+Where no_of_employees > 2000;
+
+Select * from company;
